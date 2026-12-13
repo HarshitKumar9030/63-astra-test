@@ -1,0 +1,84 @@
+---
+title: "Brand Kits: One Sentence In, a Whole Brand Out"
+smallTitle: "Building Brand Kits"
+date: "2026-12-05"
+excerpt: "Why I built Brand kits, a tool that turns one sentence into a palette, type, motion and a moodboard, then hands the whole thing to your AI agent so it stays on brand."
+tags: ["design", "ai", "mcp", "nextjs", "side-project"]
+image: "/scrawls/brand-kits/cover.png"
+---
+
+Every side project I start hits the same wall about forty minutes in.
+
+The idea is fine. The code is moving. Then I need a colour. And a font. And a button radius, and a hover curve, and a second colour that doesn't fight the first one. Forty minutes later I'm still on a palette site, the project has the same slate-and-indigo look as every other thing on the internet, and I've lost the thread.
+
+AI agents made it worse. They write UI fast now, and they all write the *same* UI. Purple gradients. A sparkle icon. "Unlock the power of." You can spot a page an agent built from across the room.
+
+So I built the thing I kept wishing existed.
+
+![The Brand kits landing page: one big input that takes a sentence](/scrawls/brand-kits/landing.jpg)
+
+## One sentence
+
+You type what the brand is, who it's for and how it should feel. Something like *"a natural wine bar in Lisbon, sunlit and a little scruffy."*
+
+In under a minute you get a kit:
+
+- **A palette**, with every text-on-colour pair checked for contrast.
+- **A type pairing and scale**, loaded from Google Fonts.
+- **Motion**: named transitions with real durations and curves, because the way a menu opens is part of a brand too.
+- **Spacing, radii and a component personality**, so a card feels like the brand and doesn't just wear its colours.
+- **A moodboard and voice notes.**
+- **DESIGN.md and tokens.css** to drop straight into a repo.
+
+If the sentence names a real place or company, it reads up on it first and shows you the sites it looked at. A bar in Lisbon should look like Lisbon, not like a template that was told "warm."
+
+## What happens after
+
+A nice palette in a tab is still a palette in a tab. The part I actually cared about was what happens *after*, when an agent starts building.
+
+So every kit is also its own **MCP server**. Paste one line into Claude Code, Cursor or VS Code, and your agent can:
+
+- read the brand's direction and rules before it designs anything,
+- pull the tokens as CSS variables or a Tailwind theme,
+- lint the files it just changed against your colours, fonts, radii and easing, with fixes,
+- check contrast on anything it put text on,
+- send a screenshot of what it built and get a scored review back.
+
+The same lint runs as a CLI and a GitHub Action, so drift shows up on the pull request instead of in production. There's also a starter project you can download from any kit: Next.js and Tailwind, already themed, with the MCP server wired in.
+
+## Teaching agents what not to do
+
+Half of "on brand" is avoiding the stuff that screams *a model made this*. I wrote those tells down: em dashes everywhere, full-width divider lines, gradient washes, purple, sparkles, stock phrases like "seamless" and "elevate."
+
+That list became the **anti-AI skill**. It's built into every kit, the lint flags those tells in code, and it's free on its own at [brandkits.me/anti-ai](https://brandkits.me/anti-ai) for any agent, kit or no kit.
+
+![The anti-AI page: the tells, and what to do instead](/scrawls/brand-kits/anti-ai.jpg)
+
+## The atelier
+
+Tokens tell an agent what colour a button is. They don't tell it how a good pricing table works, or how a headline should reveal itself.
+
+So each kit has an **atelier**. Before your agent writes a hero, a navbar, a pricing section or a toast, it describes the piece in one sentence and asks. It gets back a finished, animated piece in React and Tailwind, plus the exact edits that fit it to *your* kit: which class becomes which token, your corners, your curves.
+
+Agents call it on their own. I didn't want it to be a thing you have to remember to ask for, so the kit tells them to start every piece there.
+
+![The atelier: a piece comes back, fitted to the kit's tokens](/scrawls/brand-kits/atelier.jpg)
+
+I ran a small experiment while building it: same prompt, same model, one with the atelier and one without. The one with it looked like the brand; the one without looked like every other agent page. It's on [the atelier page](https://brandkits.me/atelier) if you want to see both side by side.
+
+## Small things I sweated
+
+Some details nobody will notice, which is exactly why I wanted them right:
+
+- Kits start **private**. Only you can open one until you make it public, and the sentence you typed is never shown.
+- You see a kit's cost **before** you start, and a run that fails costs nothing.
+- When a kit finishes, the input itself turns into a little "your kit is ready" card with a wave of the new colours, then opens the kit. It's the one flashy moment in the whole app.
+- The whole thing sounds nice. There are tiny clicks and ticks on the controls, and you can mute them.
+
+## Try it
+
+It's live at **[brandkits.me](https://brandkits.me)**. New accounts get 12 free credits, no card, which is enough for a few kits. Ten atelier pieces a day are free with every kit.
+
+If you want a plan shaped around your team or your studio, [write to me](https://brandkits.me/contact). I build this alone and I read every message.
+
+And if your next side project dies forty minutes in, at least it won't be the colours this time.
